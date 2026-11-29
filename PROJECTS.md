@@ -43,3 +43,10 @@ A Flutter application for location-based SOS reports and responder coordination.
 
 `Flutter` · `Firebase` · `Gemini` · `Nearby Connections`\
 [Source code](https://github.com/Jack26-bit/Resq)
+
+### TaskFlow · Task management
+
+A React task manager backed by a Flask REST API. It uses MySQL in local Docker development and PostgreSQL on Render.
+
+`React` · `Flask` · `PostgreSQL`\
+[Source code](https://github.com/ANTOJERRIN/TaskFlow)

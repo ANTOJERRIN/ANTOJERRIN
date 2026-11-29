@@ -1,7 +1,6 @@
 import json
 import re
 import subprocess
-from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -19,28 +18,8 @@ query {
 }
 """
 
-LANGUAGES = """
-query($endCursor: String) {
-  user(login: "ANTOJERRIN") {
-    repositories(first: 20, after: $endCursor, isFork: false, privacy: PUBLIC,
-                 ownerAffiliations: OWNER) {
-      nodes {
-        name
-        languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
-        }
-      }
-      pageInfo { hasNextPage endCursor }
-    }
-  }
-}
-"""
-
-
-def query_graphql(query, paginate=False):
+def query_graphql(query):
     command = ["gh", "api", "graphql", "-f", f"query={query}"]
-    if paginate:
-        command.extend(["--paginate", "--slurp"])
     response = json.loads(subprocess.check_output(command))
     return response
 
@@ -68,21 +47,6 @@ def contribution_stats(weeks, today):
 
     current = streak if last_active in (today, today - timedelta(days=1)) else 0
     return total, current, longest
-
-
-def language_shares(pages):
-    sizes = Counter()
-    for page in pages:
-        for repository in page["data"]["user"]["repositories"]["nodes"]:
-            if repository["name"].casefold() == "antojerrin":
-                continue
-            for edge in repository["languages"]["edges"]:
-                sizes[edge["node"]["name"]] += edge["size"]
-    total = sizes.total()
-    return [
-        (name, size / total)
-        for name, size in sorted(sizes.items(), key=lambda entry: (-entry[1], entry[0]))[:8]
-    ]
 
 
 def card(width, height, title, background, border, foreground, elements):
@@ -127,31 +91,6 @@ def contribution_card(total, current, longest, today):
     return card(620, 225, title, "#ffffff", "#d0d7de", "#24292f", elements)
 
 
-def language_card(shares):
-    title = "Top languages by code bytes in public, owned, non-fork repositories"
-    colors = ("#3572a5", "#da5b0b", "#a8b9cc", "#3178c6", "#f1e05a", "#e4cc98",
-              "#f34b7d", "#00b4ab")
-    elements = ['<rect x="24" y="20" width="392" height="8" rx="4" fill="#30363d"/>',
-                '<clipPath id="bar"><rect x="24" y="20" width="392" height="8" rx="4"/></clipPath>']
-    position = 24
-    for index, (name, share) in enumerate(shares):
-        color = colors[index]
-        width = share * 392
-        elements.append(f'<rect x="{position:.3f}" y="20" width="{width:.3f}" height="8" '
-                        f'fill="{color}" clip-path="url(#bar)"/>')
-        position += width
-        x = 29 + (index % 2) * 196
-        y = 54 + (index // 2) * 23
-        elements.extend([
-            f'<circle cx="{x}" cy="{y - 4}" r="4.5" fill="{color}"/>',
-            f'<text x="{x + 12}" y="{y}" font-size="13">{escape(name)} {share:.1%}</text>',
-        ])
-    if not shares:
-        elements.append('<text x="24" y="54" font-size="13">No detected languages</text>')
-    height = 75 + max(0, (len(shares) - 1) // 2) * 23
-    return card(440, height, title, "#0d1117", "#30363d", "#e6edf3", elements)
-
-
 def replace_section(readme, name, content):
     pattern = rf"(?m)^(<!-- {name}:start -->)\n[\s\S]*?^(<!-- {name}:end -->)$"
     updated, matches = re.subn(pattern, lambda match: "\n".join(
@@ -164,13 +103,12 @@ def replace_section(readme, name, content):
 
 def main():
     today = datetime.now(UTC).date()
-    user = query_graphql(CONTRIBUTIONS)["data"]["user"]
-    weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
+    activity = query_graphql(CONTRIBUTIONS)["data"]
+    contributions = activity["user"]["contributionsCollection"]
+    weeks = contributions["contributionCalendar"]["weeks"]
     total, current, longest = contribution_stats(weeks, today)
-    shares = language_shares(query_graphql(LANGUAGES, paginate=True))
     cards = {
         "github-contribution-stats.svg": contribution_card(total, current, longest, today),
-        "github-top-languages.svg": language_card(shares),
     }
     readme = Path("README.md")
     updated = replace_section(readme.read_text(encoding="utf-8"), "contribution-stats", (
@@ -178,11 +116,6 @@ def main():
         '<img width="620" src="./assets/github-contribution-stats.svg" '
         f'alt="{total:,} contributions in the past year, {current} day current streak, '
         f'{longest} day longest streak"></a>'
-    ))
-    updated = replace_section(updated, "language-stats", (
-        '<a href="https://github.com/ANTOJERRIN?tab=repositories">'
-        '<img width="440" src="./assets/github-top-languages.svg" '
-        'alt="Top languages by detected code bytes in public, owned, non-fork repositories"></a>'
     ))
     for filename, svg in cards.items():
         Path("assets", filename).write_text(svg, encoding="utf-8")

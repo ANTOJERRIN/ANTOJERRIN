@@ -4,6 +4,12 @@
 
 I’m Jerrin Anto, a Computer Science undergraduate at REVA University in Bengaluru, specializing in AI and Machine Learning. I build with Python and full-stack tools, contribute to open source, and serve as Chairperson of ForMae, a student-driven technology community.
 
+## Project Portfolio
+
+- [**AQUA-ETHIC**](https://github.com/ANTOJERRIN/AQUA-ETHIC) · ESP32 water-quality monitoring and data verification.
+- [**ResQ**](https://github.com/Jack26-bit/Resq) · Disaster response with SOS reports and offline communication.
+- [**TaskFlow**](https://github.com/ANTOJERRIN/TaskFlow) · A React task manager with a Flask REST API.
+
 ## Achievements and recognition
 
 - **DECODE SIH National Grand Finale** · AQUA-ETHIC was selected among the top 50 finalist teams.

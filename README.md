@@ -16,7 +16,7 @@
 
 <!-- contribution-stats:start -->
 
-<a href="https://github.com/ANTOJERRIN"><img width="620" src="./assets/github-contribution-stats.svg" alt="830 contributions in the past year, 2 day current streak, 34 day longest streak"></a>
+<a href="https://github.com/ANTOJERRIN"><img width="620" src="./assets/github-contribution-stats.svg" alt="833 contributions in the past year, 2 day current streak, 34 day longest streak"></a>
 
 <!-- contribution-stats:end -->
 

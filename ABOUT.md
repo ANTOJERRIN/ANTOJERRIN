@@ -59,4 +59,4 @@ Built AI-assisted website and mobile prototypes through the Young Innovator Inte
 
 I’m building AI applications and learning how to deploy and operate them. My next areas of study are distributed systems, cloud architecture, and multi-agent systems. I’m open to internships and collaborations in AI/ML, full-stack development, and cloud.
 
-[Résumé (PDF)](https://drive.google.com/file/d/1p2h3YbaqEVjeBf-1VQ3y7pBRkurKsJ3d/view?usp=sharing) · [Portfolio](https://jerrin-ai.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/jerrin-anto-74a836392/) · [Email](mailto:ajant2007@gmail.com)
+[Résumé (PDF)](https://drive.google.com/file/d/1UBdFvdWvxaXv_KahsNn1bdS5c3x927lP/view?usp=sharing) · [Portfolio](https://jerrin-ai.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/jerrin-anto-74a836392/) · [Email](mailto:ajant2007@gmail.com)

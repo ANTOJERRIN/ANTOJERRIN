@@ -7,7 +7,7 @@
 - 🌱 **Currently learning** · Forward-deployed engineering.
 - 🎥 **Tech content · CodeWithJeru** · I upload videos on [Instagram](https://www.instagram.com/codewithjeru/) and [YouTube](https://www.youtube.com/@Tech2007-g5m).
 - 🌱 **Open source** · Contributor at Social Winter of Code (SWOC).
-- 📄 **Check out my résumé** · [Résumé (PDF)](https://drive.google.com/file/d/1p2h3YbaqEVjeBf-1VQ3y7pBRkurKsJ3d/view?usp=sharing)
+- 📄 **Check out my résumé** · [Résumé (PDF)](https://drive.google.com/file/d/1UBdFvdWvxaXv_KahsNn1bdS5c3x927lP/view?usp=sharing)
 - 🔗 **Find me** · [Portfolio](https://jerrin-ai.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/jerrin-anto-74a836392/) · [LeetCode](https://leetcode.com/u/antojerrin/) · [Email](mailto:ajanto2007@gmail.com)
 
 [![Explore more about me](https://img.shields.io/badge/More_about_me-Explore_%E2%86%92-205A98?style=for-the-badge&logo=readthedocs&logoColor=white)](./ABOUT.md)
